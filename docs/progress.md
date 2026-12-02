@@ -4,9 +4,6 @@ Dated entries, newest first. Unattended runs read this file first and append to 
 
 ## Waiting for owner
 
-- **AWS spend over the limit (run 178):** ops `cost-report` (45702478562): month to date **$6.52** (Haiku 4.5 $3.50, ECR $2.87, S3 $0.14), above the $4.75 limit; Budgets showed "$0.0 of $5.0", so the kill switch had not fired. ECR clean-up is done, so ECR stops growing. No paid ops runs until 2026-12-01 (§8.3); M2-04 step 5c waits for that.
-- **Old branches left (run 179):** deleting `auto/m2-04-cost-breakdown-tool` and `auto/m2-04-replay-set-8` (PRs #350, #351 closed, replaced) was refused by the session's permission check. Delete them when convenient.
-- **Cost allocation tags: activated 2026-11-26** (resource tags `stage` and `env` Active; `iamPrincipal/*` left inactive). They apply to new billing data only. Autopilot: from 2026-11-27, check that new FOCUS lines carry `stage`, then that the PG-8 finops card shows more than one stage; then drop this item.
 - **Claude Haiku 5.5 access:** still waiting for AWS. Autopilot: re-probe at most once a day (ops `record-fixtures`, `haiku-5-5`, inside the spend limit); when it succeeds, record the M1-06 fixtures and apply the ADR-003 selection rule. Until then Haiku 4.5 stays the default.
 
 ## Owner decision 2026-11-26
@@ -33,14 +30,19 @@ Dated entries, newest first. Unattended runs read this file first and append to 
 
 ## Next
 
-1. **M2-04 step 5c:** one Haiku 4.5 recording (about $0.05). **Blocked by spend** until 2026-12-01; then cost-report first ($3 rules).
-2. **Haiku 5.5 probe:** paused (spend) until 2026-12-01.
-3. **On or after 2026-12-01:** delete the temporary spend-limit paragraph in AGENTS.md §8.3 (back to $3).
-4. **From 2026-11-27:** cost tags check (Waiting for owner item): new FOCUS lines carry `stage`, then the finops card shows more than one stage.
+1. **M2-04 step 5c:** one Haiku 4.5 recording with `cache: true` (about $0.05), then commit q6-q8 fixtures, drop their `pending_fixture` flags, tick M2-04. Spend allows it ($3 rules, MTD $0.01).
+2. **Haiku 5.5 probe:** ops `record-fixtures`, `haiku-5-5` (daily at most).
 
 Done recently: case study refreshed +3.56 pts (#371), KPI-13 shown by verify-backfill, ACT-3 churn ends invoices (#370), KPI-09 demand response (#369), invoices carry ACT-2 uplift (#368), ACT-2 effective date (#367), M6-04 ticked.
 Optional later: M3-02 PT-06 (one small F2 tenant, x6 requests) is still missed.
 Notes: Ops eval results are in the job log; fixtures are base64 between FIXTURE-BEGIN/END lines. Record fixtures with ops `cache: true` (CI replays with MC_CACHE_PROMPT=1; local replays need it too or everything drifts). Ops `ev06_graph: true` adds the graph runs (opt-in, about $0.15; the ops job ends `failure` while the graph gate is unmet, which is expected). Flaky github.com 504s during image builds: re-run the failed job. Only commit the graph fixtures from a record run; the other fixture sets change only in tool-use IDs. AG-05 prompt is at the cost-cap edge (`test_unsupported_figure_retries_then_fails_closed` sums $0.009965 of $0.01): keep it no longer than v8. Gh-created PR bodies get a footer: remove it with the GitHub MCP `update_pull_request` (gh api PATCH gets it re-added).
+
+## 2026-12-02 (owner session)
+
+- **Spend limit:** the temporary $4.75 limit ended 2026-11-30; its AGENTS.md §8.3 paragraph is removed, the $3 rules apply again. Ops `cost-report` 46861773255: December MTD **$0.01** (ECR), budget $0.0 of $5.0.
+- **Cost tags:** done. `finops.json` (run 45768650376) shows six lifecycle stages (`bootstrap` $0.03, plus data, foundation, state, web); most of November stays `untagged` (Bedrock and pre-activation lines). Waiting item dropped.
+- **Old branches:** `auto/m2-04-cost-breakdown-tool` and `auto/m2-04-replay-set-8` deleted. Waiting item dropped.
+- **Autopilot:** the routine is off since 2026-11-26 06:40 UTC.
 
 ## 2026-11-26 (autopilot run 187)
 
