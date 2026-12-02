@@ -7,7 +7,7 @@
 | --- | --- |
 | Document | Master plan (single source of truth) |
 | Version | **0.4**: BoonCore vertical set to medtech/imaging technical support (see §20) |
-| Status | **M6: Harden & Launch** (current). Every §17 item is ticked; the M6 exit (SLOs green for 14 days, cost ≤ $3/month, launch) is still open |
+| Status | **M6: Harden & Launch** (current). Every §17 item is ticked; the M6 exit (SLOs green for 14 days, cost ≤ $3/month) is still open. The repository has been public since 2026-11-06 |
 | Owner | tojoarisoa |
 | Updated | 2026-12-02 |
 | Audience | Humans (recruiters, reviewers, engineers) **and** AI coding agents (see `AGENTS.md`) |
@@ -714,7 +714,7 @@ Architecture diagrams are generated from code in `docs/diagrams/` and embedded i
 | Config | SSM Parameter Store (Standard) | No Secrets Manager |
 | Observability | CloudWatch Logs (7-day retention), ≤ 10 alarms, X-Ray | Long-term telemetry lives in S3 |
 | Cost governance | Budgets, Cost Anomaly Detection, Data Exports (FOCUS) | Dogfooding + kill switch |
-| CI/CD | GitHub Actions + IAM OIDC | Private repo until launch (M6), then public; Linux runners only (private repos draw on the $12/month GitHub Free allowance); no static credentials |
+| CI/CD | GitHub Actions + IAM OIDC | Public repository since 2026-11-06 (made public early, when the private repo's Actions minutes ran out); Linux runners only; no static credentials |
 
 ### 10.2 Deployment topology
 
@@ -1031,7 +1031,7 @@ Each milestone ends with a demoable increment and exit criteria. Effort assumes 
 - [x] M6-03 Kill-switch game day; security review; red team (EV-09); golden set grown to 100
 - [x] M6-04 Guided tour; case study ("How a fictional AI SaaS recovered N margin points"); demo video script; lessons learned
 
-**Exit:** SLOs green for 14 days; cost ≤ $3/month; launch.
+**Exit:** SLOs green for 14 days; cost ≤ $3/month; launch (the repository has been public since 2026-11-06).
 
 ---
 
@@ -1277,3 +1277,4 @@ Status: all ADRs are written up in `docs/adr/` and **accepted** (ADR-017 on 2026
 | 2026-12-02 | 0.4 | Temporary autopilot spend limit ended (2026-11-30): its paragraph is removed from AGENTS.md §8.3, so the $3 rules apply again. Ops `cost-report` 46861773255: December month to date $0.01, budget $0.0 of $5.0. Cost allocation tags checked: the PG-8 FinOps snapshot (`finops.json`) shows six lifecycle stages, so new billing data carries `stage`. |
 | 2026-12-02 | 0.4 | M2-04 ticked (step 5c): ops `record-fixtures` 46871383846 on Haiku 4.5 with prompt caching recorded the three new replay questions (q6-q8); the full 8-question replay set passes (8/8, tool, grounded, correct and budget rates 1.0, $0.0043 per question, at most 2 model calls, EV-10 passed). Their `pending_fixture` flags are removed and the replay test now requires all 8. Haiku 5.5 probe (46871400195): still not available for this account. |
 | 2026-12-02 | 0.4 | Owner request: PLAN.md check. Header status names the open M6 exit (every §17 item is ticked). Change log rows checked in date order. |
+| 2026-12-03 | 0.4 | Owner request: the docs now say the repository is public (since 2026-11-06, docs/progress.md). PLAN.md: header status, the CI/CD row (§10) and the M6 exit say so; the M6 exit left is SLOs green for 14 days and cost ≤ $3/month. AGENTS.md: the Actions-minutes paragraph (§8.1, private repo only) is removed, and making the repository public is no longer a §8.3 hard stop. |

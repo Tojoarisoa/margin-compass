@@ -32,7 +32,7 @@ Dated entries, newest first. Unattended runs read this file first and append to 
 
 1. **Haiku 5.5 probe:** ops `record-fixtures`, `haiku-5-5`, at most once a day; still `AccessDeniedException` (2026-12-02).
 
-Every PLAN.md §17 item is ticked. The M6 launch (making the repository public) is the owner's step (§8.3).
+Every PLAN.md §17 item is ticked, and the repository has been public since 2026-11-06. The M6 exit left: SLOs green for 14 days and cost ≤ $3/month (check about 2026-12-16).
 
 Done recently: case study refreshed +3.56 pts (#371), KPI-13 shown by verify-backfill, ACT-3 churn ends invoices (#370), KPI-09 demand response (#369), invoices carry ACT-2 uplift (#368), ACT-2 effective date (#367), M6-04 ticked.
 Optional later: M3-02 PT-06 (one small F2 tenant, x6 requests) is still missed.
