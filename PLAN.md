@@ -7,7 +7,7 @@
 | --- | --- |
 | Document | Master plan (single source of truth) |
 | Version | **0.4**: BoonCore vertical set to medtech/imaging technical support (see §20) |
-| Status | **M6: Harden & Launch** (current). Every §17 item is ticked |
+| Status | **M6: Harden & Launch** (current). Every §17 item is ticked; the M6 exit (SLOs green for 14 days, cost ≤ $3/month, launch) is still open |
 | Owner | tojoarisoa |
 | Updated | 2026-12-02 |
 | Audience | Humans (recruiters, reviewers, engineers) **and** AI coding agents (see `AGENTS.md`) |
@@ -1276,3 +1276,4 @@ Status: all ADRs are written up in `docs/adr/` and **accepted** (ADR-017 on 2026
 | 2026-11-26 | 0.4 | M6-04 case study refreshed (**auto-decided under AGENTS.md §8.2**): `docs/case-study.md` from ops `realized-check` 45766158041 (main 176c95c, synthetic): KPI-01 +3.56 pts over the last 30 days (54.42% counterfactual vs 57.98%, now including the ACT-2 revenue), +0.41 pts over the window; KPI-09 passes (revenue error 1.3%, margin 5.5%); the earlier misses and their fixes are kept in the text. Cost $0 |
 | 2026-12-02 | 0.4 | Temporary autopilot spend limit ended (2026-11-30): its paragraph is removed from AGENTS.md §8.3, so the $3 rules apply again. Ops `cost-report` 46861773255: December month to date $0.01, budget $0.0 of $5.0. Cost allocation tags checked: the PG-8 FinOps snapshot (`finops.json`) shows six lifecycle stages, so new billing data carries `stage`. |
 | 2026-12-02 | 0.4 | M2-04 ticked (step 5c): ops `record-fixtures` 46871383846 on Haiku 4.5 with prompt caching recorded the three new replay questions (q6-q8); the full 8-question replay set passes (8/8, tool, grounded, correct and budget rates 1.0, $0.0043 per question, at most 2 model calls, EV-10 passed). Their `pending_fixture` flags are removed and the replay test now requires all 8. Haiku 5.5 probe (46871400195): still not available for this account. |
+| 2026-12-02 | 0.4 | Owner request: PLAN.md check. Header status names the open M6 exit (every §17 item is ticked). Change log rows checked in date order. |
