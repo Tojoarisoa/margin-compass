@@ -150,7 +150,8 @@ def test_replay_skips_only_pending_questions_without_a_fixture(gold, tmp_path):
 
 @pytest.mark.parametrize("model_key", sorted(p.name for p in (EVAL_DIR / "fixtures").iterdir() if p.is_dir()))
 def test_recorded_fixtures_replay_and_pass(gold, model_key):
-    """M1-06 exit: the 5-question replay evaluation passes on the recorded Bedrock responses ($0, no network)."""
+    """M1-06 exit, M2-04 step 5c: the full replay set (8 questions) passes on the recorded Bedrock responses ($0, no network)."""
     report = run_eval(gold, model_key, mode="replay")
-    assert report["passed"] == report["total"] == 5, [q for q in report["questions"] if not q["passed"]]
+    assert report["passed"] == report["total"] == len(Q) == 8, [q for q in report["questions"] if not q["passed"]]
+    assert report["pending_fixture"] == []
     assert report["max_llm_calls"] <= 8 and Decimal(report["cost_usd_per_question"]) <= Decimal("0.01")

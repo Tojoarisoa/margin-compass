@@ -30,8 +30,9 @@ Dated entries, newest first. Unattended runs read this file first and append to 
 
 ## Next
 
-1. **M2-04 step 5c:** one Haiku 4.5 recording with `cache: true` (about $0.05), then commit q6-q8 fixtures, drop their `pending_fixture` flags, tick M2-04. Spend allows it ($3 rules, MTD $0.01).
-2. **Haiku 5.5 probe:** ops `record-fixtures`, `haiku-5-5` (daily at most).
+1. **Haiku 5.5 probe:** ops `record-fixtures`, `haiku-5-5`, at most once a day; still `AccessDeniedException` (2026-12-02).
+
+Every PLAN.md §17 item is ticked. The M6 launch (making the repository public) is the owner's step (§8.3).
 
 Done recently: case study refreshed +3.56 pts (#371), KPI-13 shown by verify-backfill, ACT-3 churn ends invoices (#370), KPI-09 demand response (#369), invoices carry ACT-2 uplift (#368), ACT-2 effective date (#367), M6-04 ticked.
 Optional later: M3-02 PT-06 (one small F2 tenant, x6 requests) is still missed.
@@ -42,6 +43,10 @@ Notes: Ops eval results are in the job log; fixtures are base64 between FIXTURE-
 - **Spend limit:** the temporary $4.75 limit ended 2026-11-30; its AGENTS.md §8.3 paragraph is removed, the $3 rules apply again. Ops `cost-report` 46861773255: December MTD **$0.01** (ECR), budget $0.0 of $5.0.
 - **Cost tags:** done. `finops.json` (run 45768650376) shows six lifecycle stages (`bootstrap` $0.03, plus data, foundation, state, web); most of November stays `untagged` (Bedrock and pre-activation lines). Waiting item dropped.
 - **Old branches:** `auto/m2-04-cost-breakdown-tool` and `auto/m2-04-replay-set-8` deleted. Waiting item dropped.
+- **M2-04 step 5c (done):** ops `record-fixtures` 46871383846 (Haiku 4.5, `cache: true`): 8/8 passed, rates 1.0, $0.0043 per question, EV-10 passed. Committed q6-q8 fixtures only (q1-q5 differ only in tool-use IDs), dropped their `pending_fixture` flags; the replay test now requires 8/8. M2-04 ticked.
+- **Haiku 5.5 probe:** ops 46871400195: `AccessDeniedException`, "not available for this account". Haiku 4.5 stays the default.
+- **Cost:** two paid runs, about $0.04.
+
 - **Autopilot:** the routine is off since 2026-11-26 06:40 UTC.
 
 ## 2026-11-26 (autopilot run 187)

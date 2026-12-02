@@ -7,9 +7,9 @@
 | --- | --- |
 | Document | Master plan (single source of truth) |
 | Version | **0.4**: BoonCore vertical set to medtech/imaging technical support (see §20) |
-| Status | **M6: Harden & Launch** (current). All items of M0, M1, M3 and M4 are ticked; M2-04 is still open (§17) |
+| Status | **M6: Harden & Launch** (current). Every §17 item is ticked |
 | Owner | tojoarisoa |
-| Updated | 2026-11-12 |
+| Updated | 2026-12-02 |
 | Audience | Humans (recruiters, reviewers, engineers) **and** AI coding agents (see `AGENTS.md`) |
 | Change policy | Any change to scope, architecture, or budget gets an entry in §18 (Decision Log) and §20 (Change Log) |
 
@@ -990,7 +990,7 @@ Each milestone ends with a demoable increment and exit criteria. Effort assumes 
 - [x] M2-01 Full simulator: ~400 tenants, F0–F4, 3 tiers, price-catalog changes, full pattern library, 19-month chunked backfill (fiscal-year aligned: 2025-04-01 → 2026-10-31)
 - [x] M2-02 FOCUS infrastructure ingestion + allocation rules → `fct_cost_to_serve`; `fct_unit_cost`, `fct_quality`
 - [x] M2-03 Semantic metrics, contracts for all marts, data-quality scorecard, lineage
-- [ ] M2-04 PG-1 complete; PG-2 Cost-to-Serve Explorer; PG-8 *Pipeline & Data Health* and *Platform FinOps* tabs; dogfood telemetry (S7)
+- [x] M2-04 PG-1 complete; PG-2 Cost-to-Serve Explorer; PG-8 *Pipeline & Data Health* and *Platform FinOps* tabs; dogfood telemetry (S7)
 
 **Exit:** EV-01 passes; attribution coverage meets KPI-03; snapshots stay within the §7.5 limits.
 
@@ -1275,3 +1275,4 @@ Status: all ADRs are written up in `docs/adr/` and **accepted** (ADR-017 on 2026
 | 2026-11-26 | 0.4 | ACT-3 churn ends invoices (**auto-decided under AGENTS.md §8.2**, docs/plans/m5-plan.md 4c-7): a churned ACT-3 tenant is no longer invoiced from its churn day (churn month prorated by day, assumption), matching the realized rows' revenue loss in KPI-01. Cost $0 |
 | 2026-11-26 | 0.4 | M6-04 case study refreshed (**auto-decided under AGENTS.md §8.2**): `docs/case-study.md` from ops `realized-check` 45766158041 (main 176c95c, synthetic): KPI-01 +3.56 pts over the last 30 days (54.42% counterfactual vs 57.98%, now including the ACT-2 revenue), +0.41 pts over the window; KPI-09 passes (revenue error 1.3%, margin 5.5%); the earlier misses and their fixes are kept in the text. Cost $0 |
 | 2026-12-02 | 0.4 | Temporary autopilot spend limit ended (2026-11-30): its paragraph is removed from AGENTS.md §8.3, so the $3 rules apply again. Ops `cost-report` 46861773255: December month to date $0.01, budget $0.0 of $5.0. Cost allocation tags checked: the PG-8 FinOps snapshot (`finops.json`) shows six lifecycle stages, so new billing data carries `stage`. |
+| 2026-12-02 | 0.4 | M2-04 ticked (step 5c): ops `record-fixtures` 46871383846 on Haiku 4.5 with prompt caching recorded the three new replay questions (q6-q8); the full 8-question replay set passes (8/8, tool, grounded, correct and budget rates 1.0, $0.0043 per question, at most 2 model calls, EV-10 passed). Their `pending_fixture` flags are removed and the replay test now requires all 8. Haiku 5.5 probe (46871400195): still not available for this account. |
